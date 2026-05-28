@@ -1,200 +1,106 @@
-# FixFlow — Информационная система сервисного центра
+# FixFlow - запуск на Windows
 
-Дипломный проект: автоматизация бизнес-процессов сервисного центра по ремонту
-техники. Веб-приложение покрывает приём заявок, базу клиентов, ведение
-устройств, складской учёт запчастей, разграничение прав и аналитику.
+Проект запускается как FastAPI-приложение. На Windows надежнее не активировать виртуальное окружение через `Activate.ps1`, а вызывать Python из `.venv` напрямую.
 
-**Стек:** Python 3.9+ · FastAPI · SQLite (3НФ) · JWT + bcrypt · HTML5/CSS3/JS (Fetch API).
+## Быстрый запуск
 
----
+Откройте PowerShell и выполните команды по одной:
 
-## 1. Системные требования
-
-- Python **3.9** или новее
-- 100 МБ свободного места
-- Современный браузер (Chrome / Firefox / Safari / Edge последней версии)
-- ОС: macOS, Linux или Windows
-
-Проверить версию Python:
-```bash
-python3 --version
-```
-
----
-
-## 2. Установка
-
-### 2.1. Клонирование / распаковка проекта
-
-Откройте терминал в корне проекта:
-```bash
-cd /путь/к/fixflow
-```
-
-### 2.2. (Рекомендуется) Создание виртуального окружения
-
-**macOS / Linux:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-**Windows (PowerShell):**
 ```powershell
-python -m venv venv
-venv\Scripts\Activate.ps1
+cd C:\fixflow
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-### 2.3. Установка зависимостей
+После строки `Uvicorn running on http://127.0.0.1:8000` откройте в браузере:
 
-```bash
-pip install -r requirements.txt
+```text
+http://127.0.0.1:8000/
 ```
 
-В состав зависимостей входят: `fastapi`, `uvicorn`, `pydantic`, `passlib[bcrypt]`,
-`python-jose[cryptography]`, `python-multipart`, `python-docx`.
+## Вход
 
----
+| Логин | Пароль | Роль |
+| --- | --- | --- |
+| `admin` | `admin123` | Администратор |
+| `manager` | `manager123` | Приемщик |
+| `master` | `master123` | Мастер |
+| `warehouse` | `warehouse123` | Кладовщик |
 
-## 3. Запуск сервера
+## Если `.venv` нет
 
-```bash
-python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Создайте окружение и установите зависимости:
+
+```powershell
+cd C:\fixflow
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-В консоли появится строка `Uvicorn running on http://127.0.0.1:8000`.
+Если команда `python` не находится, используйте `py`:
 
-**Что происходит при первом запуске:**
-1. В каталоге `backend/` автоматически создаётся файл базы данных
-   `fixflow.db`.
-2. Выполняется DDL-сценарий `init_db.sql` (13 таблиц, индексы, FK).
-3. Заполняются справочники (роли, статусы, типы устройств, категории).
-4. Добавляются демонстрационные клиенты, устройства, заявки и склад.
-
-При повторных запусках база уже существует — данные не сбрасываются.
-
-### 3.1. Полный сброс базы данных
-
-Если нужно начать с чистой БД:
-```bash
-rm backend/fixflow.db          # macOS / Linux
-del backend\fixflow.db         # Windows
-```
-Затем перезапустите сервер — БД будет создана заново.
-
----
-
-## 4. Вход в систему
-
-Откройте в браузере: <http://127.0.0.1:8000/>
-
-Демонстрационные учётные записи:
-
-| Логин       | Пароль          | Роль          | Полномочия                                |
-|-------------|-----------------|---------------|-------------------------------------------|
-| `admin`     | `admin123`      | Администратор | Полный доступ ко всем модулям             |
-| `manager`   | `manager123`    | Приёмщик      | Заявки, клиенты                           |
-| `master`    | `master123`     | Мастер        | Статусы, диагноз, списание запчастей      |
-| `warehouse` | `warehouse123`  | Кладовщик     | Управление складом                        |
-
-После входа открывается панель управления с боковым меню:
-**Дашборд → Заявки → Клиенты → Склад → Аналитика**.
-
----
-
-## 5. Полезные адреса
-
-| Адрес                              | Назначение                                |
-|------------------------------------|-------------------------------------------|
-| `http://127.0.0.1:8000/`           | Страница входа                            |
-| `http://127.0.0.1:8000/app`        | Основной интерфейс (SPA)                  |
-| `http://127.0.0.1:8000/docs`       | Интерактивная документация API (Swagger)  |
-| `http://127.0.0.1:8000/redoc`      | Альтернативный вид документации (ReDoc)   |
-
----
-
-## 6. Пересборка пояснительной записки
-
-Файл `docs/ПЗ_FixFlow.docx` генерируется автоматически из исходного скрипта:
-
-```bash
-python3 scripts/build_docx.py
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Результат сохраняется в `docs/ПЗ_FixFlow.docx` и может быть открыт в
-Microsoft Word, LibreOffice или Pages.
+## Если PowerShell запрещает `Activate.ps1`
 
----
+Активация не нужна. Используйте команды выше с прямым путем:
 
-## 7. Структура проекта
-
-```
-fixflow/
-├── backend/
-│   ├── main.py                # точка входа FastAPI
-│   ├── database.py            # доступ к SQLite + seed
-│   ├── auth.py                # JWT, bcrypt, RBAC
-│   ├── init_db.sql            # DDL-сценарий (3НФ)
-│   ├── fixflow.db             # создаётся автоматически
-│   └── routers/               # API-модули
-│       ├── auth_router.py
-│       ├── clients_router.py
-│       ├── orders_router.py
-│       ├── parts_router.py
-│       └── analytics_router.py
-├── frontend/
-│   ├── index.html             # страница входа
-│   ├── dashboard.html         # SPA-каркас
-│   ├── css/style.css
-│   └── js/
-│       ├── api.js             # обёртка Fetch API
-│       ├── app.js             # маршрутизация и общие утилиты
-│       ├── login.js
-│       ├── dashboard.js
-│       ├── orders.js
-│       ├── clients.js
-│       ├── parts.js
-│       └── analytics.js
-├── docs/
-│   └── ПЗ_FixFlow.docx        # пояснительная записка (ГОСТ КР)
-├── scripts/
-│   └── build_docx.py          # генератор пояснительной записки
-├── requirements.txt
-└── README.md
+```powershell
+.\.venv\Scripts\python.exe
 ```
 
----
+Если все-таки хотите активировать окружение, можно разрешить скрипты только для текущего пользователя:
 
-## 8. Решение типичных проблем
-
-**Порт 8000 занят.** Выберите другой порт:
-```bash
-python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8080
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+.\.venv\Scripts\Activate.ps1
 ```
 
-**При входе пишет «Сессия истекла».** Токен JWT действует 12 часов.
-Очистите хранилище браузера (F12 → Application → Local Storage → удалить
-`fixflow_token`) и войдите заново.
+## Если порт 8000 занят
 
-**Ошибка `ModuleNotFoundError: No module named 'fastapi'`.** Не активировано
-виртуальное окружение или не установлены зависимости. Повторите шаги 2.2 и 2.3.
+Запустите на другом порту:
 
-**Ошибка `Address already in use` на macOS.** Найдите и остановите процесс,
-занимающий порт:
-```bash
-lsof -ti:8000 | xargs kill -9
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8001
 ```
 
-**База данных «застряла» в некорректном состоянии.** Удалите
-`backend/fixflow.db` и перезапустите сервер (см. п. 3.1).
+И откройте:
 
----
-
-## 9. Остановка сервера
-
-В терминале, где запущен сервер, нажмите `Ctrl + C`.
-
-Чтобы выйти из виртуального окружения:
-```bash
-deactivate
+```text
+http://127.0.0.1:8001/
 ```
+
+## Если вход падает с `500 Internal Server Error`
+
+Переустановите зависимости. В проекте закреплен `bcrypt==4.0.1`, потому что `passlib 1.7.4` несовместим с `bcrypt 5.x`.
+
+```powershell
+cd C:\fixflow
+.\.venv\Scripts\python.exe -m pip install --force-reinstall -r requirements.txt
+```
+
+Потом снова запустите сервер:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+## Остановка
+
+В окне PowerShell, где запущен сервер, нажмите:
+
+```text
+Ctrl+C
+```
+
+## Полезные адреса
+
+- `http://127.0.0.1:8000/` - страница входа
+- `http://127.0.0.1:8000/app` - основной интерфейс
+- `http://127.0.0.1:8000/docs` - Swagger API
+- `http://127.0.0.1:8000/redoc` - ReDoc API
