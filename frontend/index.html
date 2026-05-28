@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixFlow — Вход в систему</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="dot">F</div>
+        <h1>FixFlow</h1>
+      </div>
+      <div class="login-sub">Информационная система сервисного центра</div>
+
+      <form id="loginForm">
+        <label class="field">
+          <span>Логин</span>
+          <input type="text" name="username" required autocomplete="username" autofocus>
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn-block">Войти в систему</button>
+        <div id="loginError" class="error-banner" style="display:none"></div>
+      </form>
+
+      <div class="demo-hint">
+        <b>Демонстрационные учётные записи:</b><br>
+        admin / admin123 — администратор<br>
+        manager / manager123 — приёмщик<br>
+        master / master123 — мастер<br>
+        warehouse / warehouse123 — кладовщик
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

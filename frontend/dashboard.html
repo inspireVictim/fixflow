@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixFlow — Панель управления</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="dot">F</div>
+        <b>FixFlow</b>
+      </div>
+      <ul class="nav" id="nav">
+        <li><a href="#dashboard" data-view="dashboard" class="active"><span class="nav-icon">●</span><span>Дашборд</span></a></li>
+        <li><a href="#orders"    data-view="orders"><span class="nav-icon">▤</span><span>Заявки</span></a></li>
+        <li><a href="#clients"   data-view="clients"><span class="nav-icon">☺</span><span>Клиенты</span></a></li>
+        <li><a href="#parts"     data-view="parts"><span class="nav-icon">⊞</span><span>Склад</span></a></li>
+        <li><a href="#analytics" data-view="analytics"><span class="nav-icon">⌬</span><span>Аналитика</span></a></li>
+      </ul>
+      <div class="user-block" id="userBlock"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Панель управления</h1>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+      <section class="page" id="page"></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">—</h3>
+        <button class="close-x" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/orders.js"></script>
+  <script src="/js/clients.js"></script>
+  <script src="/js/parts.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script>App.init();</script>
+</body>
+</html>
